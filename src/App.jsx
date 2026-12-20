@@ -68,7 +68,7 @@ function App() {
           <About />
         </section>
 
-        {/* Products and Toolkit share a row: 2x2 and 5x3 grids of near-equal height. */}
+        {/* Products and Toolkit share a row: 3x2 and 5x3 grids of near-equal height. */}
         <section className="showcase" id="products">
           <div className="showcase-col">
             <SectionTitle kicker="In the market" name="Products" />
