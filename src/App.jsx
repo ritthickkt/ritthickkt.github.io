@@ -10,7 +10,6 @@ import Aboutme from '/src/components/Aboutme.jsx'
 import About from '/src/components/About.jsx'
 import SectionTitle from '/src/components/SectionTitle.jsx'
 import Toolkit from '/src/components/Toolkit.jsx'
-import Products from '/src/components/Products.jsx'
 import Projects from '/src/components/Projects.jsx'
 import WorkExperience from '/src/components/WorkExperience.jsx'
 import LetsConnect from '/src/components/LetsConnect.jsx'
@@ -68,26 +67,19 @@ function App() {
           <About />
         </section>
 
-        {/* Products and Toolkit share a row: 3x2 and 5x3 grids of near-equal height. */}
-        <section className="showcase" id="products">
-          <div className="showcase-col">
-            <SectionTitle kicker="In the market" name="Products" />
-            <Products />
-          </div>
-          <div className="showcase-col">
-            <SectionTitle kicker="What I build with" name="Toolkit" />
-            <Toolkit />
-          </div>
-        </section>
-
-        <section className="projects-main">
-          <SectionTitle kicker="Selected work" name="Projects" />
-          <Projects />
+        <section className="toolkit-main" id="toolkit">
+          <SectionTitle kicker="What I build with" name="Toolkit" />
+          <Toolkit />
         </section>
 
         <section className="profession-journey">
           <SectionTitle kicker="Where I've worked" name="Experience" />
           <WorkExperience />
+        </section>
+
+        <section className="projects-main">
+          <SectionTitle kicker="Selected work" name="Projects" />
+          <Projects />
         </section>
 
         <div className="lets-connect">

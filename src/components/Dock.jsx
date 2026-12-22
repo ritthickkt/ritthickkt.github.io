@@ -21,7 +21,11 @@ const FALLBACK_TILE = 54
 
 const smoothstep = (t) => t * t * (3 - 2 * t)
 
-function Dock({ items, size = 'md', columns, ariaLabel }) {
+/*
+ * `onActivate` turns the tiles into buttons that report hover, focus and tap,
+ * for a panel elsewhere that describes the current item; `activeName` marks it.
+ */
+function Dock({ items, size = 'md', columns, ariaLabel, activeName, onActivate }) {
   const railRef = useRef(null)
   const centersRef = useRef([])
   const tileRef = useRef(FALLBACK_TILE)
@@ -103,12 +107,23 @@ function Dock({ items, size = 'md', columns, ariaLabel }) {
       >
         {items.map((item, index) => {
           const { scale, near } = magnify(index)
-          const Tag = item.link ? 'a' : 'div'
+          const Tag = item.link ? 'a' : onActivate ? 'button' : 'div'
+          const active = activeName === item.name
+          const activate = onActivate ? () => onActivate(item) : undefined
 
           return (
             <Tag
               key={item.name}
-              className={`dock-item${near ? ' is-near' : ''}`}
+              className={`dock-item${near ? ' is-near' : ''}${active ? ' is-active' : ''}`}
+              {...(onActivate
+                ? {
+                    type: item.link ? undefined : 'button',
+                    'aria-pressed': active,
+                    onMouseEnter: activate,
+                    onFocus: activate,
+                    onClick: activate,
+                  }
+                : {})}
               style={{
                 '--scale': scale,
                 '--lift': `${(scale - 1) * -18}px`,

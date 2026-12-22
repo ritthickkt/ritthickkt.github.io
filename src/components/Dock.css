@@ -37,8 +37,35 @@
   will-change: transform;
 }
 
-.dock-item[href] {
+.dock-item[href],
+button.dock-item {
   cursor: pointer;
+}
+
+button.dock-item {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+/* The selected item gets a dot beneath it, like a running app in the macOS dock. */
+.dock-item::after {
+  content: '';
+  position: absolute;
+  bottom: calc(var(--tile) / -5);
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text);
+  opacity: 0;
+  transform: translateX(-50%) scale(calc(1 / var(--scale, 1)));
+  transition: opacity 0.2s ease;
+}
+
+.dock-item.is-active::after {
+  opacity: 0.85;
 }
 
 .dock-tile {
@@ -180,7 +207,7 @@
   --tile: clamp(42px, 6.1vw, 74px);
 }
 
-/* Products: 4 tiles as 2 x 2, larger since there are fewer of them. */
+/* Larger tiles, for a dock with only a few items. */
 .dock-lg .dock-rail {
   --tile: clamp(62px, 9.2vw, 112px);
 }

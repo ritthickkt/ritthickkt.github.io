@@ -3,9 +3,9 @@ import { useEffect, useRef } from 'react'
 
 const FACTS = [
   { label: 'Based in', value: 'Sydney, Australia' },
-  { label: 'Role', value: 'AI Engineer, DPN' },
-  { label: 'Studied', value: 'Computer Science, UNSW Sydney' },
-  { label: 'Focus', value: 'Client solutions & shipping products' },
+  { label: 'Now', value: 'AI Engineer, Imagina · Forward Deployed Engineer, Ladder' },
+  { label: 'Studied', value: 'Computer Science (Distinction), UNSW Sydney' },
+  { label: 'Focus', value: 'AI agents, RAG & full-stack platforms' },
   { label: 'Lived in', value: 'Abu Dhabi · Singapore · China · India · Australia' },
 ]
 
@@ -43,23 +43,24 @@ function About() {
 
       <div className="about-body">
         <p className="about-lead reveal">
-          I'm an AI Engineer at DPN and a Computer Science graduate from UNSW Sydney,
-          focused on turning what a client is trying to do into something built,
-          working, and in their hands.
+          I'm an AI Engineer at Imagina (formerly DPN Group) and a Forward Deployed Engineer at Ladder,
+          with a Computer Science degree (Distinction) from UNSW Sydney. I take what a
+          team is trying to do and turn it into software that's built, tested and in
+          people's hands.
         </p>
         <p className="about-text reveal">
-          Most of my work starts with a conversation — understanding the idea, pinning
-          down what success actually looks like, and then building it end to end until
-          it meets the brief. Having lived and studied in Abu Dhabi, Singapore, China,
-          India, and now Australia, I bring a diverse cultural perspective that helps me
-          connect with people and adapt quickly to new environments.
+          At Imagina I embed with finance, HR, property and sales teams and build
+          around how they work: 38 applications used by 70+ staff and customers,
+          behind one Microsoft Entra ID sign-on. At Ladder I've shipped an AI
+          companion for aged care, a charity-giving platform and VouchPay, a
+          payment-transparency app live on the App Store and Google Play.
         </p>
         <p className="about-text reveal">
-          I work across the stack, with a background in security engineering that shapes
-          how I build — experience in Python, Java, and C, alongside hands-on work in
-          penetration testing and tutoring coding to kids. Outside of work, I enjoy
-          building personal projects and contributing to tech communities, all with
-          the aim of continually growing and creating meaningful impact.
+          On the AI side I care most about evaluation and guardrails: golden test
+          sets, output checks, and an agentic RAG system that verifies every citation
+          against its source. Having lived and studied in Abu Dhabi, Singapore,
+          China, India and now Australia, I adapt quickly to new teams and like
+          working directly with the people who'll use what I build.
         </p>
       </div>
     </div>

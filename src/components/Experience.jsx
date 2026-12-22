@@ -25,6 +25,7 @@ function Experience({
   ExperienceLogo,
   ExperiencePlate,
   ExperienceRoles,
+  ExperienceMeta,
 }) {
   // A promotion lists several roles at one company, newest first; a single
   // role can still be passed through the flat Title/Date/Description props.
@@ -69,6 +70,7 @@ function Experience({
 
       <div className="experience-content" ref={contentRef}>
         <span className="experience-company">{ExperienceCompany}</span>
+        {ExperienceMeta && <span className="experience-meta">{ExperienceMeta}</span>}
         <div className={`experience-roles${roles.length > 1 ? ' multi' : ''}`}>
           {roles.map((role) => (
             <div className="experience-role" key={role.title}>
@@ -76,8 +78,18 @@ function Experience({
               <span className="experience-date">{role.date}</span>
               {role.description?.length > 0 && (
                 <ul className="experience-description">
+                  {/* A bullet is plain text, or { lead, text } to open with a bold label. */}
                   {role.description.map((desc, idx) => (
-                    <li key={idx}>{desc}</li>
+                    <li key={idx}>
+                      {desc.lead ? (
+                        <>
+                          <strong className="experience-lead">{desc.lead}</strong>{' '}
+                          {desc.text}
+                        </>
+                      ) : (
+                        desc
+                      )}
+                    </li>
                   ))}
                 </ul>
               )}

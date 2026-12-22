@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+  <defs>
+    <radialGradient id="glow" cx="30%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#2a1a12"/>
+      <stop offset="0.55" stop-color="#121214"/>
+      <stop offset="1" stop-color="#0a0a0b"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="620" fill="url(#glow)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">
+    <text x="500" y="150" text-anchor="middle" font-size="26" letter-spacing="6" fill="#d97757">AGENTIC RAG · VERIFIED CITATIONS</text>
+    <g text-anchor="middle">
+      <text x="180" y="330" font-size="76" font-weight="600" fill="#f5f5f7">99.8%</text>
+      <text x="180" y="380" font-size="24" fill="#9a9aa0">citations verified</text>
+      <text x="500" y="330" font-size="76" font-weight="600" fill="#f5f5f7">93.5%</text>
+      <text x="500" y="380" font-size="24" fill="#9a9aa0">gold-passage recall</text>
+      <text x="820" y="330" font-size="76" font-weight="600" fill="#f5f5f7">78.9%</text>
+      <text x="820" y="380" font-size="24" fill="#9a9aa0">HotpotQA accuracy</text>
+    </g>
+    <line x1="80" y1="460" x2="920" y2="460" stroke="#2c2c30" stroke-width="2"/>
+    <text x="500" y="515" text-anchor="middle" font-size="24" fill="#6e6e73">dense + BM25 retrieval · rank fusion · claim-level citations</text>
+  </g>
+</svg>

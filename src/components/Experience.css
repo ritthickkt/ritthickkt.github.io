@@ -66,6 +66,18 @@
   color: var(--text);
 }
 
+.experience-meta {
+  font-size: 13px;
+  color: var(--text-faint);
+  margin-top: 2px;
+  margin-bottom: 6px;
+}
+
+.experience-lead {
+  font-weight: 600;
+  color: var(--text);
+}
+
 .experience-title {
   font-size: 16px;
   color: var(--text);

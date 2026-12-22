@@ -50,8 +50,8 @@ function Aboutme() {
         <span className="hero-rule" />
 
         <p className="hero-intro">
-          AI Engineer at DPN, Computer Science graduate from UNSW. I work closely
-          with people to understand what they actually need, then build and ship it
+          AI Engineer at Imagina and Forward Deployed Engineer at Ladder. I build
+          production web platforms, AI agents and retrieval systems, and ship them
           end to end.
         </p>
 

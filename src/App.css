@@ -100,42 +100,11 @@ body {
 }
 
 .about-main,
+.toolkit-main,
 .projects-main,
 .profession-journey,
 .lets-connect {
   width: 100%;
-}
-
-/*
- * Products and Toolkit sit side by side, each column only as wide as its own
- * dock panel, pushed to the outer edges of the page column.
- */
-.showcase {
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  justify-content: space-between;
-  align-items: start;
-  gap: clamp(40px, 5vw, 80px);
-  width: 100%;
-}
-
-.showcase-col {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-@media (max-width: 900px) {
-  .showcase {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 80px;
-  }
-
-  .showcase-col {
-    align-items: center;
-    width: 100%;
-  }
 }
 
 /* ---------- Shared: social marks ---------- */

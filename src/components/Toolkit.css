@@ -1,0 +1,129 @@
+@import './Animations.css';
+
+/* Icon grid on the left, details of the current tool on the right. */
+.toolkit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+  width: 100%;
+}
+
+/* The grid hugs the left edge rather than centring in its column. */
+.toolkit .dock {
+  justify-content: flex-start;
+  width: auto;
+}
+
+.toolkit-panel {
+  min-height: 330px;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-sizing: border-box;
+}
+
+.toolkit-detail {
+  display: flex;
+  flex-direction: column;
+  animation: fadeInFromBottom 0.45s var(--ease-out) both;
+}
+
+.toolkit-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.toolkit-icon {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+
+.toolkit-kind {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.toolkit-name {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 2.6vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.toolkit-about {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+.toolkit-subhead {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 12px;
+}
+
+.toolkit-uses {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toolkit-uses li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 14px;
+  border-left: 2px solid var(--border-strong);
+}
+
+.toolkit-where {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.toolkit-what {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+@media (max-width: 900px) {
+  .toolkit {
+    grid-template-columns: 1fr;
+  }
+
+  .toolkit .dock {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .toolkit-panel {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-detail {
+    animation: none;
+  }
+}
