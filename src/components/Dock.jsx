@@ -24,8 +24,9 @@ const smoothstep = (t) => t * t * (3 - 2 * t)
 /*
  * `onActivate` turns the tiles into buttons that report hover, focus and tap,
  * for a panel elsewhere that describes the current item; `activeName` marks it.
+ * `onDeactivate` fires once the mouse or keyboard focus leaves the whole dock.
  */
-function Dock({ items, size = 'md', columns, ariaLabel, activeName, onActivate }) {
+function Dock({ items, size = 'md', columns, ariaLabel, activeName, onActivate, onDeactivate }) {
   const railRef = useRef(null)
   const centersRef = useRef([])
   const tileRef = useRef(FALLBACK_TILE)
@@ -103,7 +104,14 @@ function Dock({ items, size = 'md', columns, ariaLabel, activeName, onActivate }
         aria-label={ariaLabel}
         style={columns ? { '--cols': columns } : undefined}
         onPointerMove={handlePointerMove}
-        onPointerLeave={() => setPointer(null)}
+        onPointerLeave={(event) => {
+          setPointer(null)
+          // Lifting a finger also "leaves"; a tapped item should stay selected.
+          if (event.pointerType !== 'touch') onDeactivate?.()
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) onDeactivate?.()
+        }}
       >
         {items.map((item, index) => {
           const { scale, near } = magnify(index)

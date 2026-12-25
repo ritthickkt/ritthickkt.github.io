@@ -1,5 +1,5 @@
 import './Toolkit.css'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Dock from './Dock.jsx'
 
 import typescript from '/src/assets/icons/typescript.svg'
@@ -176,7 +176,19 @@ const tools = [
 ].map((tool) => ({ ...tool, appIcon: true }))
 
 function Toolkit() {
-  const [active, setActive] = useState(tools[0])
+  const [active, setActive] = useState(null)
+  const panelRef = useRef(null)
+  const contentRef = useRef(null)
+
+  // CSS can't transition to an auto height, so the panel is given its content's
+  // measured height; the sections below then glide rather than jump.
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      panelRef.current.style.height = `${contentRef.current.offsetHeight}px`
+    })
+    observer.observe(contentRef.current)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <div className="toolkit">
@@ -185,32 +197,42 @@ function Toolkit() {
         size="md"
         columns={5}
         ariaLabel="Tools and technologies"
-        activeName={active.name}
+        activeName={active?.name}
         onActivate={setActive}
+        onDeactivate={() => setActive(null)}
       />
 
-      <div className="toolkit-panel" aria-live="polite">
-        {/* Keyed on the tool so each change replays the entrance animation. */}
-        <div className="toolkit-detail" key={active.name}>
-          <div className="toolkit-head">
-            <img className="toolkit-icon" src={active.logo} alt="" width={56} height={56} />
-            <div>
-              <span className="toolkit-kind">{active.kind}</span>
-              <h3 className="toolkit-name">{active.name}</h3>
+      <div className="toolkit-panel" ref={panelRef}>
+        <div className="toolkit-content" ref={contentRef} aria-live="polite">
+          {active ? (
+            /* Keyed on the tool so each change replays the entrance animation. */
+            <div className="toolkit-detail" key={active.name}>
+              <div className="toolkit-head">
+                <img className="toolkit-icon" src={active.logo} alt="" width={56} height={56} />
+                <div>
+                  <span className="toolkit-kind">{active.kind}</span>
+                  <h3 className="toolkit-name">{active.name}</h3>
+                </div>
+              </div>
+
+              <p className="toolkit-about">{active.about}</p>
+
+              <span className="toolkit-subhead">How I've used it</span>
+              <ul className="toolkit-uses">
+                {active.uses.map((use, idx) => (
+                  <li key={idx}>
+                    <span className="toolkit-where">{use.where}</span>
+                    <span className="toolkit-what">{use.what}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          <p className="toolkit-about">{active.about}</p>
-
-          <span className="toolkit-subhead">How I've used it</span>
-          <ul className="toolkit-uses">
-            {active.uses.map((use, idx) => (
-              <li key={idx}>
-                <span className="toolkit-where">{use.where}</span>
-                <span className="toolkit-what">{use.what}</span>
-              </li>
-            ))}
-          </ul>
+          ) : (
+            <p className="toolkit-hint">
+              <span className="toolkit-hint-hover">Hover over a tool to view more details</span>
+              <span className="toolkit-hint-tap">Tap a tool to view more details</span>
+            </p>
+          )}
         </div>
       </div>
     </div>

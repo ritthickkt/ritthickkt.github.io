@@ -11,6 +11,7 @@ import About from '/src/components/About.jsx'
 import SectionTitle from '/src/components/SectionTitle.jsx'
 import Toolkit from '/src/components/Toolkit.jsx'
 import Projects from '/src/components/Projects.jsx'
+import Apps from '/src/components/Apps.jsx'
 import WorkExperience from '/src/components/WorkExperience.jsx'
 import LetsConnect from '/src/components/LetsConnect.jsx'
 
@@ -80,6 +81,11 @@ function App() {
         <section className="projects-main">
           <SectionTitle kicker="Selected work" name="Projects" />
           <Projects />
+        </section>
+
+        <section className="apps-main" id="apps">
+          <SectionTitle kicker="What keeps me productive" name="Apps" />
+          <Apps />
         </section>
 
         <div className="lets-connect">
