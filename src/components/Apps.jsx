@@ -1,7 +1,8 @@
 import './Apps.css'
 import { useState } from 'react'
 
-import flip from '/src/assets/apps/flip.svg'
+import mira from '/src/assets/apps/mira.svg'
+import nokk from '/src/assets/apps/nokk.svg'
 import raycast from '/src/assets/apps/raycast.png'
 import vscode from '/src/assets/apps/vscode.png'
 import onepassword from '/src/assets/apps/1password.png'
@@ -10,14 +11,22 @@ import spotify from '/src/assets/apps/spotify.png'
 // Apps I've made. `link` is optional; `demo` is an optional component shown beside the text.
 const madeByMe = [
   {
-    name: 'Flip',
+    name: 'Mira',
     kind: 'macOS menu bar app',
-    icon: flip,
+    icon: mira,
     about:
-      "Sometimes I like my laptop beside the monitor, sometimes below it. Flip switches between the two display arrangements with one shortcut, so I don't have to open System Settings.",
+      "Sometimes I like my laptop beside the monitor, sometimes below it. Mira switches between the two display arrangements with one shortcut, so I don't have to open System Settings.",
     shortcut: ['⌃', '⌥', '⌘', 'D'],
-    demo: FlipDemo,
-    link: 'https://github.com/ritthickkt/flip',
+    demo: MiraDemo,
+    link: 'https://github.com/ritthickkt/mira',
+  },
+  {
+    name: 'Nokk',
+    kind: 'macOS notch app',
+    icon: nokk,
+    about:
+      "A dynamic island for my MacBook. Nokk hides in the notch, shows the album cover while Spotify plays, and opens into a small player when I hover over it.",
+    demo: NokkDemo,
   },
 ]
 
@@ -37,21 +46,55 @@ const everyday = [
   },
 ]
 
-function FlipDemo() {
+function MiraDemo() {
   const [stacked, setStacked] = useState(false)
 
   return (
-    <div className="flip-demo">
-      <div className={`flip-stage${stacked ? ' is-stacked' : ''}`} aria-hidden="true">
-        <span className="flip-screen flip-monitor">Monitor</span>
-        <span className="flip-screen flip-laptop">Laptop</span>
+    <div className="mira-demo">
+      <div className={`mira-stage${stacked ? ' is-stacked' : ''}`} aria-hidden="true">
+        <span className="mira-screen mira-monitor">Monitor</span>
+        <span className="mira-screen mira-laptop">Laptop</span>
       </div>
-      <div className="flip-controls">
-        <span className="flip-layout" aria-live="polite">
+      <div className="mira-controls">
+        <span className="mira-layout" aria-live="polite">
           {stacked ? 'Stacked' : 'Side by side'}
         </span>
-        <button type="button" className="flip-button" onClick={() => setStacked((s) => !s)}>
-          Flip
+        <button type="button" className="mira-button" onClick={() => setStacked((s) => !s)}>
+          Switch
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function NokkDemo() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className="mira-demo">
+      <div className={`nokk-screen${open ? ' is-open' : ''}`} aria-hidden="true">
+        <div
+          className="nokk-island"
+          onMouseEnter={() => setOpen(true)}
+          onMouseLeave={() => setOpen(false)}
+        >
+          <span className="nokk-cover" />
+          <span className="nokk-bars">
+            <i /><i /><i /><i />
+          </span>
+          <div className="nokk-player">
+            <span className="nokk-title">Now playing</span>
+            <span className="nokk-artist">Spotify</span>
+            <span className="nokk-progress" />
+          </div>
+        </div>
+      </div>
+      <div className="mira-controls">
+        <span className="mira-layout" aria-live="polite">
+          {open ? 'Open' : 'In the notch'}
+        </span>
+        <button type="button" className="mira-button" onClick={() => setOpen((o) => !o)}>
+          {open ? 'Close' : 'Open'}
         </button>
       </div>
     </div>
