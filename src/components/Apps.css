@@ -189,7 +189,9 @@
 /* ---------- Nokk demo ---------- */
 
 .nokk-screen {
+  /* Above the card's stretched link, so hovering the notch works. */
   position: relative;
+  z-index: 1;
   width: 260px;
   height: 170px;
   box-sizing: border-box;

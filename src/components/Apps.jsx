@@ -27,6 +27,7 @@ const madeByMe = [
     about:
       "A dynamic island for my MacBook. Nokk hides in the notch, shows the album cover while Spotify plays, and opens into a small player when I hover over it.",
     demo: NokkDemo,
+    link: 'https://github.com/ritthickkt/nokk',
   },
 ]
 
